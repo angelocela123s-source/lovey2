@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Message to You ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Georgia, serif;
+    background:
+        radial-gradient(circle at center, #a00020 0%, #760014 55%, #4d000e 100%);
+    color: white;
+    position: relative;
+}
+
+/* BACKGROUND GLOW */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at center,
+        transparent 20%,
+        rgba(20, 0, 5, .35) 100%
+    );
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* BACK BUTTON */
+.back-button {
+    position: fixed;
+    top: 22px;
+    left: 22px;
+    z-index: 20;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 11px 20px;
+    border: 1px solid rgba(255, 220, 220, .5);
+    border-radius: 30px;
+
+    background: rgba(255, 235, 235, .12);
+    color: #fff0e9;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+    text-decoration: none;
+
+    backdrop-filter: blur(8px);
+    transition: all .3s ease;
+}
+
+.back-button:hover {
+    background: #fff0e9;
+    color: #790000;
+    transform: translateX(-4px);
+}
+
+/* MAIN CONTAINER */
+.container {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 85px 25px 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* TITLE */
+.title {
+    font-size: clamp(28px, 5vw, 43px);
+    font-style: italic;
+    font-weight: normal;
+    letter-spacing: 3px;
+    text-align: center;
+    color: #ffe5e5;
+    text-shadow: 0 4px 15px rgba(0,0,0,.3);
+    margin-bottom: 65px;
+    animation: fadeIn 1.5s ease;
+}
+
+/* PHOTO SECTION */
+.photo-section {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    min-height: 440px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* POLAROID PHOTOS */
+.polaroid {
+    position: absolute;
+    width: 330px;
+    height: 365px;
+    padding: 12px 12px 65px;
+    background: #fffdf5;
+    box-shadow: 0 15px 35px rgba(0,0,0,.45);
+    transition: transform .4s ease;
+}
+
+.polaroid img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.polaroid:hover {
+    z-index: 5;
+    transform: rotate(0deg) scale(1.06);
+}
+
+/* LEFT PHOTO */
+.photo-one {
+    left: 8%;
+    top: 5px;
+    transform: rotate(-7deg);
+    z-index: 2;
+}
+
+/* RIGHT PHOTO */
+.photo-two {
+    right: 8%;
+    top: 75px;
+    transform: rotate(7deg);
+    z-index: 3;
+}
+
+/* HEART BALLOONS */
+.balloon {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    z-index: 4;
+    animation: floatBalloon 4s ease-in-out infinite;
+}
+
+.balloon svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.balloon-one {
+    top: -20px;
+    right: 3%;
+    animation-delay: 0s;
+}
+
+.balloon-two {
+    top: 40px;
+    right: -3%;
+    animation-delay: 1s;
+}
+
+.balloon-three {
+    top: 180px;
+    left: 0;
+    width: 75px;
+    animation-delay: 1.5s;
+}
+
+.balloon-four {
+    top: 235px;
+    left: 6%;
+    width: 85px;
+    animation-delay: .5s;
+}
+
+@keyframes floatBalloon {
+    0%, 100% {
+        transform: translateY(0) rotate(-4deg);
+    }
+    50% {
+        transform: translateY(-18px) rotate(5deg);
+    }
+}
+
+/* MESSAGE SECTION */
+.message-section {
+    width: 100%;
+    max-width: 780px;
+    margin-top: 65px;
+    padding: 35px 40px;
+
+    background: rgba(255, 235, 235, .09);
+    border: 1px solid rgba(255, 220, 220, .25);
+    border-radius: 18px;
+
+    box-shadow: 0 12px 35px rgba(0,0,0,.2);
+    backdrop-filter: blur(5px);
+
+    animation: fadeIn 2s ease;
+}
+
+.message-heading {
+    text-align: center;
+    font-size: 27px;
+    font-style: italic;
+    color: #ffd5d5;
+    margin-bottom: 25px;
+}
+
+.message-section p {
+    font-size: 17px;
+    line-height: 1.9;
+    letter-spacing: .4px;
+    color: #fff0ed;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.message-section p:last-child {
+    margin-bottom: 0;
+}
+
+.signature {
+    margin-top: 30px;
+    text-align: center;
+    color: #ffd1d1;
+    font-size: 22px;
+    font-style: italic;
+}
+
+/* BOTTOM DECORATION */
+.footer {
+    margin-top: 35px;
+    color: #ffdada;
+    letter-spacing: 3px;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* FADE ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+@media (max-width: 800px) {
+    .photo-section {
+        min-height: 370px;
+    }
+
+    .polaroid {
+        width: 275px;
+        height: 310px;
+        padding-bottom: 55px;
+    }
+
+    .photo-one {
+        left: 5%;
+    }
+
+    .photo-two {
+        right: 5%;
+        top: 65px;
+    }
+
+    .balloon {
+        width: 70px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .back-button {
+        top: 14px;
+        left: 14px;
+        padding: 9px 15px;
+        font-size: 13px;
+    }
+
+    .container {
+        padding: 75px 15px 50px;
+    }
+
+    .title {
+        margin-bottom: 35px;
+        font-size: 27px;
+        letter-spacing: 1px;
+    }
+
+    .photo-section {
+        min-height: 440px;
+        max-width: 400px;
+    }
+
+    .polaroid {
+        width: 220px;
+        height: 255px;
+        padding: 9px 9px 48px;
+    }
+
+    .photo-one {
+        left: 2%;
+        top: 15px;
+    }
+
+    .photo-two {
+        right: 2%;
+        top: 145px;
+    }
+
+    .balloon-one {
+        right: 0;
+        top: -35px;
+    }
+
+    .balloon-two {
+        right: -5px;
+        top: 50px;
+    }
+
+    .balloon-three {
+        left: -5px;
+        top: 200px;
+    }
+
+    .balloon-four {
+        left: 5px;
+        top: 260px;
+    }
+
+    .balloon {
+        width: 58px;
+    }
+
+    .message-section {
+        margin-top: 25px;
+        padding: 25px 20px;
+    }
+
+    .message-heading {
+        font-size: 23px;
+    }
+
+    .message-section p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .signature {
+        font-size: 19px;
+    }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACK TO GIFTS PAGE -->
+<a href="page.html" class="back-button">
+    ← Back to Gifts
+</a>
+
+<div class="container">
+
+    <h1 class="title">
+        Happy Anniversary, My Love ❤️
+    </h1>
+
+    <!-- PHOTOS AND BALLOONS -->
+    <div class="photo-section">
+
+        <div class="polaroid photo-one">
+            <img src="1.jpg" alt="Our first special memory">
+        </div>
+
+        <div class="polaroid photo-two">
+            <img src="3.jpg" alt="Another beautiful memory">
+        </div>
+
+        <!-- BALLOON 1 -->
+        <div class="balloon balloon-one">
+            <svg viewBox="0 0 100 125">
+                <path d="M50 82 Q48 105 60 120"
+                    stroke="#f5b6c2" stroke-width="2" fill="none"/>
+                <path d="M50 82 C10 60 5 25 28 15 C42 8 50 20 50 28 C58 8 86 8 94 30 C105 58 75 76 50 82Z"
+                    fill="#f49aaa"/>
+                <path d="M29 20 Q17 35 27 46"
+                    stroke="#ffd6dc" stroke-width="3"
+                    fill="none" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <!-- BALLOON 2 -->
+        <div class="balloon balloon-two">
+            <svg viewBox="0 0 100 125">
+                <path d="M50 82 Q52 105 40 120"
+                    stroke="#f5b6c2" stroke-width="2" fill="none"/>
+                <path d="M50 82 C10 60 5 25 28 15 C42 8 50 20 50 28 C58 8 86 8 94 30 C105 58 75 76 50 82Z"
+                    fill="#df536b"/>
+                <path d="M29 20 Q17 35 27 46"
+                    stroke="#ffc6d0" stroke-width="3"
+                    fill="none" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <!-- BALLOON 3 -->
+        <div class="balloon balloon-three">
+            <svg viewBox="0 0 100 125">
+                <path d="M50 82 Q48 105 60 120"
+                    stroke="#f5b6c2" stroke-width="2" fill="none"/>
+                <path d="M50 82 C10 60 5 25 28 15 C42 8 50 20 50 28 C58 8 86 8 94 30 C105 58 75 76 50 82Z"
+                    fill="#d94c64"/>
+                <path d="M29 20 Q17 35 27 46"
+                    stroke="#ffd6dc" stroke-width="3"
+                    fill="none" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <!-- BALLOON 4 -->
+        <div class="balloon balloon-four">
+            <svg viewBox="0 0 100 125">
+                <path d="M50 82 Q52 105 40 120"
+                    stroke="#f5b6c2" stroke-width="2" fill="none"/>
+                <path d="M50 82 C10 60 5 25 28 15 C42 8 50 20 50 28 C58 8 86 8 94 30 C105 58 75 76 50 82Z"
+                    fill="#f5a6b5"/>
+                <path d="M29 20 Q17 35 27 46"
+                    stroke="#ffd6dc" stroke-width="3"
+                    fill="none" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+    </div>
+
+    <!-- ANNIVERSARY MESSAGE -->
+    <section class="message-section">
+
+        <h2 class="message-heading">
+            To My Lablab 💗
+        </h2>
+
+        <p>
+            Happy anniversary, my love! I just want to remind you
+            how grateful I am to have you in my life. Every moment
+            with you becomes a beautiful memory that I will always
+            treasure. You make my ordinary days feel special, and
+            your presence gives me so many reasons to smile.
+        </p>
+
+        <p>
+            Thank you for staying with me through our happy days
+            and difficult moments. I know we are not perfect, and
+            sometimes things may not go as planned, but I hope we
+            continue choosing each other every day. I want to keep
+            learning, growing, laughing, and making more memories
+            with you.
+        </p>
+
+        <p>
+            I hope you never forget how much you mean to me.
+            No matter how many anniversaries pass, I will always
+            be thankful that our paths crossed. Here's to more
+            adventures, more laughter, more hugs, and more years
+            of loving each other. I love you so much lovey! ❤️
+        </p>
+
+        <div class="signature">
+            Forever yours, ♡
+        </div>
+
+    </section>
+
+    <div class="footer">
+        MADE WITH LOVE JUST FOR YOU ♡
+    </div>
+
+</div>
+
+</body>
+</html>

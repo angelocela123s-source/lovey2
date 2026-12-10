@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gifts for You ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #790000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    color: white;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+h1 {
+    font-family: cursive;
+    font-size: 36px;
+    font-style: italic;
+    color: #fff0e9;
+    margin-bottom: 65px;
+    text-shadow: 0 2px 5px rgba(0,0,0,.3);
+}
+
+.gifts {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 12px;
+}
+
+.gift {
+    width: 30%;
+    cursor: pointer;
+    transition: transform .3s ease;
+    border: none;
+    background: transparent;
+    color: white;
+    font-family: Georgia, serif;
+}
+
+.gift:hover {
+    transform: translateY(-10px) scale(1.08);
+}
+
+.gift:active {
+    transform: scale(.95);
+}
+
+.gift-icon {
+    height: 115px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 75px;
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,.2));
+}
+
+.gift:nth-child(2) .gift-icon {
+    font-size: 85px;
+}
+
+.gift-label {
+    display: block;
+    margin-top: 15px;
+    font-size: 16px;
+    color: #ffe5df;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width: 400px) {
+    h1 {
+        font-size: 30px;
+        margin-bottom: 45px;
+    }
+
+    .gift-icon {
+        font-size: 60px;
+    }
+
+    .gift:nth-child(2) .gift-icon {
+        font-size: 70px;
+    }
+
+    .gift-label {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Gifts for you</h1>
+
+    <div class="gifts">
+
+        <!-- MESSAGE BUTTON -->
+        <button class="gift" onclick="goToPage('message.html')">
+            <div class="gift-icon">💌</div>
+            <span class="gift-label">Message</span>
+        </button>
+
+        <!-- MEMORIES BUTTON -->
+        <button class="gift" onclick="goToPage('memories.html')">
+            <div class="gift-icon">🧸</div>
+            <span class="gift-label">Memories</span>
+        </button>
+
+        <!-- FLOWERS BUTTON -->
+        <button class="gift" onclick="goToPage('flowers.html')">
+            <div class="gift-icon">💐</div>
+            <span class="gift-label">Flowers</span>
+        </button>
+
+    </div>
+</div>
+
+<script>
+function goToPage(page) {
+    window.location.href = page;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,707 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Beautiful Memories ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #650008;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* BACK BUTTON */
+.back-button {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    z-index: 100;
+    padding: 11px 20px;
+    color: #fff0e9;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 30px;
+    background: rgba(80,0,10,.75);
+    backdrop-filter: blur(8px);
+    transition: .3s;
+}
+
+.back-button:hover {
+    background: #fff0e9;
+    color: #790000;
+    transform: translateX(-4px);
+}
+
+/* FIRST SECTION */
+.letter-section {
+    min-height: 100vh;
+    padding: 25px 35px 65px;
+    background:
+        radial-gradient(circle at center, #a0000b, #790000 65%, #4c0005);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* TITLE */
+.main-title {
+    font-family: cursive;
+    font-size: clamp(32px, 5vw, 58px);
+    font-style: italic;
+    text-align: center;
+    color: #fff3e9;
+    margin: 5px 0 35px;
+    text-shadow: 0 4px 12px rgba(0,0,0,.35);
+    animation: fadeDown 1.5s ease;
+}
+
+/* LETTER PANEL */
+.letter-card {
+    position: relative;
+    width: 100%;
+    max-width: 1050px;
+    min-height: 570px;
+    background: #fffdf7;
+    color: #6e1820;
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    align-items: center;
+    padding: 30px 45px 30px 25px;
+    box-shadow: 0 18px 45px rgba(0,0,0,.4);
+    animation: fadeUp 1.5s ease;
+    z-index: 2;
+}
+
+/* PHOTO STRIP */
+.photo-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 150px;
+    padding: 9px;
+    background: #8c1019;
+    box-shadow: 0 8px 20px rgba(0,0,0,.25);
+    transform: rotate(-4deg);
+    z-index: 2;
+}
+
+.strip-photo {
+    width: 100%;
+    height: 112px;
+    border: 4px solid #fff5e9;
+    overflow: hidden;
+}
+
+.strip-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s;
+}
+
+.strip-photo:hover img {
+    transform: scale(1.12);
+}
+
+/* LETTER TEXT */
+.letter-text {
+    text-align: center;
+    padding: 25px 15px;
+}
+
+.letter-text h2 {
+    font-family: cursive;
+    font-size: 30px;
+    font-style: italic;
+    margin-bottom: 30px;
+    color: #8a1724;
+}
+
+.letter-text p {
+    font-size: 19px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    color: #68212a;
+}
+
+.letter-signature {
+    font-family: cursive;
+    font-size: 25px;
+    font-style: italic;
+    color: #9b2634;
+    margin-top: 25px;
+}
+
+/* FLOWER IMAGE DECORATIONS */
+.flower-decoration {
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    z-index: 5;
+    pointer-events: none;
+    animation: flowerSway 5s ease-in-out infinite;
+}
+
+.flower-decoration img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 5px 8px rgba(0,0,0,.25));
+}
+
+/* TOP RIGHT FLOWER */
+.flower-top {
+    top: 65px;
+    right: -25px;
+    transform-origin: bottom center;
+}
+
+/* BOTTOM LEFT FLOWER */
+.flower-bottom {
+    bottom: 0;
+    left: -25px;
+    width: 230px;
+    height: 230px;
+    animation-delay: 1s;
+}
+
+/* SCROLL HINT */
+.scroll-hint {
+    margin-top: 35px;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #ffe1df;
+    animation: pulse 2s infinite;
+    text-align: center;
+}
+
+/* SECOND SECTION */
+.gallery-section {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #370006;
+    padding: 70px 20px;
+}
+
+/* BACKGROUND PHOTO */
+.gallery-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* RED OVERLAY */
+.gallery-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(90, 0, 10, .72);
+    z-index: 1;
+}
+
+/* GALLERY TITLE */
+.gallery-title {
+    position: absolute;
+    top: 35px;
+    z-index: 4;
+    font-family: cursive;
+    font-size: clamp(28px, 5vw, 45px);
+    font-style: italic;
+    color: #fff1ed;
+    text-align: center;
+    text-shadow: 0 3px 12px rgba(0,0,0,.5);
+}
+
+/* MEMORY PHOTOS */
+.memory-photo {
+    position: absolute;
+    z-index: 3;
+    width: 175px;
+    height: 190px;
+    padding: 8px;
+    background: #8e101a;
+    border: 2px solid #c52d3b;
+    box-shadow: 0 12px 25px rgba(0,0,0,.5);
+    transition: transform .4s ease;
+    animation: photoFloat 5s ease-in-out infinite;
+}
+
+.memory-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.memory-photo:hover {
+    z-index: 8;
+    transform: scale(1.15) rotate(0deg);
+}
+
+/* PHOTO POSITIONS */
+.memory-one {
+    top: 12%;
+    left: 16%;
+    transform: rotate(-8deg);
+}
+
+.memory-two {
+    top: 15%;
+    right: 12%;
+    transform: rotate(7deg);
+    animation-delay: .8s;
+}
+
+.memory-three {
+    top: 39%;
+    left: 42%;
+    transform: rotate(6deg);
+    animation-delay: 1.2s;
+}
+
+.memory-four {
+    bottom: 12%;
+    left: 12%;
+    transform: rotate(9deg);
+    animation-delay: .5s;
+}
+
+.memory-five {
+    bottom: 12%;
+    right: 12%;
+    transform: rotate(-7deg);
+    animation-delay: 1.5s;
+}
+
+.memory-six {
+    top: 48%;
+    right: 38%;
+    transform: rotate(-6deg);
+    animation-delay: 2s;
+}
+
+/* DOTTED PATH */
+.dotted-path {
+    position: absolute;
+    z-index: 2;
+    width: 300px;
+    height: 300px;
+    border: 3px dashed rgba(255,245,220,.8);
+    border-radius: 50%;
+    top: 35%;
+    left: 33%;
+    transform: rotate(20deg);
+    pointer-events: none;
+}
+
+/* HEART DECORATIONS */
+.gallery-heart {
+    position: absolute;
+    z-index: 2;
+    color: #ffb3c1;
+    font-size: 35px;
+    animation: heartFloat 4s ease-in-out infinite;
+}
+
+.heart-one {
+    top: 25%;
+    left: 8%;
+}
+
+.heart-two {
+    bottom: 20%;
+    right: 8%;
+    animation-delay: 1s;
+}
+
+/* FOOTER */
+.gallery-footer {
+    position: absolute;
+    z-index: 5;
+    bottom: 20px;
+    color: #ffe5e5;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+/* ANIMATIONS */
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flowerSway {
+    0%, 100% {
+        transform: rotate(-7deg) translateY(0);
+    }
+    50% {
+        transform: rotate(7deg) translateY(-8px);
+    }
+}
+
+@keyframes photoFloat {
+    0%, 100% {
+        margin-top: 0;
+    }
+    50% {
+        margin-top: -12px;
+    }
+}
+
+@keyframes heartFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: .6;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* TABLET */
+@media (max-width: 800px) {
+    .letter-card {
+        grid-template-columns: 140px 1fr;
+        padding: 25px 20px;
+    }
+
+    .photo-strip {
+        width: 120px;
+    }
+
+    .strip-photo {
+        height: 95px;
+    }
+
+    .letter-text p {
+        font-size: 16px;
+    }
+
+    .memory-photo {
+        width: 145px;
+        height: 155px;
+    }
+
+    .flower-decoration {
+        width: 155px;
+        height: 155px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .letter-section {
+        padding: 75px 15px 45px;
+    }
+
+    .main-title {
+        font-size: 34px;
+        margin-bottom: 30px;
+    }
+
+    .letter-card {
+        display: flex;
+        flex-direction: column;
+        padding: 25px 20px;
+        gap: 25px;
+    }
+
+    .photo-strip {
+        width: 100%;
+        max-width: 330px;
+        flex-direction: row;
+        transform: rotate(-2deg);
+    }
+
+    .strip-photo {
+        height: 100px;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .letter-text {
+        padding: 10px 0;
+    }
+
+    .letter-text h2 {
+        font-size: 25px;
+    }
+
+    .letter-text p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    /* FLOWERS ON MOBILE */
+    .flower-decoration {
+        width: 150px;
+        height: 115px;
+    }
+
+    .flower-top {
+        top: 12px;
+        right: -18px;
+    }
+
+    .flower-bottom {
+        bottom: 0;
+        left: -18px;
+        width: 150px;
+        height: 125px;
+    }
+
+    .gallery-section {
+        min-height: 900px;
+    }
+
+    .gallery-title {
+        top: 25px;
+        font-size: 29px;
+        width: 100%;
+        padding: 0 10px;
+    }
+
+    .memory-photo {
+        width: 125px;
+        height: 140px;
+        padding: 6px;
+    }
+
+    .memory-one {
+        top: 13%;
+        left: 5%;
+    }
+
+    .memory-two {
+        top: 15%;
+        right: 5%;
+    }
+
+    .memory-three {
+        top: 37%;
+        left: 36%;
+    }
+
+    .memory-four {
+        bottom: 19%;
+        left: 4%;
+    }
+
+    .memory-five {
+        bottom: 17%;
+        right: 4%;
+    }
+
+    .memory-six {
+        top: 58%;
+        right: 34%;
+    }
+
+    .dotted-path {
+        width: 180px;
+        height: 180px;
+        top: 40%;
+        left: 25%;
+    }
+
+    .gallery-footer {
+        font-size: 11px;
+    }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<a href="page.html" class="back-button">
+    ← Back to Gifts
+</a>
+
+<!-- FIRST SECTION: LETTER -->
+<section class="letter-section">
+
+    <h1 class="main-title">
+        Memories Made With You 
+    </h1>
+
+    <div class="letter-card">
+
+        <div class="photo-strip">
+
+            <div class="strip-photo">
+                <img src="1.jpg" alt="Memory 1">
+            </div>
+
+            <div class="strip-photo">
+                <img src="2.jpg" alt="Memory 2">
+            </div>
+
+            <div class="strip-photo">
+                <img src="3.jpg" alt="Memory 3">
+            </div>
+
+            <div class="strip-photo">
+                <img src="4.jpg" alt="Memory 4">
+            </div>
+
+        </div>
+
+        <div class="letter-text">
+
+            <h2>Our Story, Our Memories </h2>
+
+            <p>
+                Every photo here tells a story a moment filled
+                with laughter, love, and memories that I'll always
+                cherish. Looking back at these reminds me of how
+                many beautiful moments we've shared together and
+                how much joy you've brought into my life.
+            </p>
+
+            <p>
+                From the simplest days to the most unforgettable
+                adventures, every memory is special because it was
+                spent with you. Thank you for being part of my
+                journey and for creating countless moments that
+                I will treasure forever.
+            </p>
+
+            <p>
+                These photos are little pieces of our story, and
+                I can't wait to make even more memories with you
+                in the years to come. 
+            </p>
+
+            <div class="letter-signature">
+                With all my love, ♡
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- YOUR FLOWER IMAGE -->
+    <div class="flower-decoration flower-top">
+        <img src="flower2.png" alt="Flower decoration">
+    </div>
+
+    <div class="flower-decoration flower-bottom">
+        <img src="flower2.png" alt="Flower decoration">
+    </div>
+
+    <div class="scroll-hint">
+        SCROLL DOWN TO SEE MORE MEMORIES ↓
+    </div>
+
+</section>
+
+<!-- SECOND SECTION: PHOTO GALLERY -->
+<section class="gallery-section">
+
+    <img
+        src="3.jpg"
+        class="gallery-background"
+        alt="Our background memory"
+    >
+
+    <h2 class="gallery-title">
+        Every Moment With You Is Special ♡
+    </h2>
+
+    <div class="dotted-path"></div>
+
+    <div class="gallery-heart heart-one">♡</div>
+    <div class="gallery-heart heart-two">♥</div>
+
+    <div class="memory-photo memory-one">
+        <img src="5.jpg" alt="Memory 5">
+    </div>
+
+    <div class="memory-photo memory-two">
+        <img src="6.jpg" alt="Memory 6">
+    </div>
+
+    <div class="memory-photo memory-three">
+        <img src="7.jpg" alt="Memory 7">
+    </div>
+
+    <div class="memory-photo memory-four">
+        <img src="8.jpg" alt="Memory 8">
+    </div>
+
+    <div class="memory-photo memory-five">
+        <img src="9.jpg" alt="Memory 9">
+    </div>
+
+    <div class="memory-photo memory-six">
+        <img src="10.jpg" alt="Memory 10">
+    </div>
+
+    <div class="gallery-footer">
+        OUR MEMORIES, OUR LOVE, OUR STORY ❤️
+    </div>
+
+</section>
+
+</body>
+</html>
